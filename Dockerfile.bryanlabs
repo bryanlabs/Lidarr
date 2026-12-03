@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:8.0.421-bookworm-slim AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:8.0.428-bookworm-slim AS build
 
 ARG TARGETARCH
 ARG LIDARR_VERSION=2.14.5.1
@@ -27,6 +27,7 @@ ENV TZ=America/New_York \
     DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 
 RUN apt-get update \
+  && apt-get upgrade -y \
   && apt-get install -y --no-install-recommends ca-certificates curl icu-devtools tzdata \
   && rm -rf /var/lib/apt/lists/* \
   && groupadd --gid 1000 lidarr \
